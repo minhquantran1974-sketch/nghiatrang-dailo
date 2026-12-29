@@ -137,6 +137,14 @@ body::before{background:var(--accent)}
 @media (max-width:430px){.mb{font-size:13.5px;padding:10px 2px}}
 .pb .fgrid,.eform .fgrid{margin:0}
 #e_form{scroll-margin-top:72px}
+.fh{font-size:13px;color:var(--muted);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.fc{border-radius:999px;padding:6px 14px;min-height:38px;font-size:14px;background:var(--panel)}
+.fc.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.fps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}.fps:empty{display:none}
+.fp{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.facts .gl{display:flex;gap:6px;align-items:center;margin:0 0 0 6px;text-transform:none;letter-spacing:0;font-size:13px}.facts .gl input{width:auto;min-height:0}
+#fmsg{margin:8px 0 0;min-height:1em}
 </style>
 
 <div class="appbar"><div class="appin">
@@ -168,28 +176,38 @@ body::before{background:var(--accent)}
   <div class="crumb" id="crumb"></div>
   <p class="sub" id="sub"></p>
   <div class="fbar" id="filters">
-    <div class="grid">
-      <div><label for="q">Tên gọi / tên thánh (khớp đúng từng chữ)</label><input id="q" type="search" placeholder="Ví dụ: Nguyễn Văn Hùng hoặc Giuse Hùng" autocomplete="off"></div>
-      <div><label>Mất từ (ngày / tháng / năm)</label><div class="range"><select id="d1" aria-label="Từ ngày"></select><select id="m1" aria-label="Từ tháng"></select><select id="y1" aria-label="Từ năm"></select></div></div>
-      <div><label>Mất đến (ngày / tháng / năm)</label><div class="range"><select id="d2" aria-label="Đến ngày"></select><select id="m2" aria-label="Đến tháng"></select><select id="y2" aria-label="Đến năm"></select></div></div>
+    <div class="fh">Chọn kiểu lọc để tra cứu (có thể chọn nhiều kiểu cùng lúc):</div>
+    <div class="chips" id="chips">
+      <button type="button" class="fc" data-f="name" aria-pressed="false">Tên gọi / tên thánh</button>
+      <button type="button" class="fc" data-f="mat" aria-pressed="false">Ngày mất</button>
+      <button type="button" class="fc" data-f="sinh" aria-pressed="false">Ngày sinh</button>
+      <button type="button" class="fc" data-f="que" aria-pressed="false">Quê quán</button>
+      <button type="button" class="fc" data-f="tts" aria-pressed="false">Tên thánh</button>
+      <button type="button" class="fc" data-f="gd" aria-pressed="false">Giới tính</button>
+      <button type="button" class="fc" data-f="np" aria-pressed="false">Số người trên mộ</button>
+      <button type="button" class="fc" data-f="flag" aria-pressed="false">Bia thiếu thông tin</button>
     </div>
-    <div class="opts">
-      <label>Tên thánh <select id="tts"><option value="">Tất cả</option></select></label>
-      <label>Quê quán chứa <input id="qq" type="search" placeholder="Hải Dương" style="width:130px;min-height:34px;padding:4px 8px"></label>
-      <label>Số người trên mộ <select id="np"><option value="">Tất cả</option><option value="m">Mộ có nhiều người</option><option value="1">Mộ chỉ 1 người</option></select></label>
-      <label><input type="checkbox" id="grp"> Hiện theo ngôi mộ</label>
+    <div class="fps">
+      <div class="fp" data-f="name" hidden><label for="q">Tên gọi / tên thánh (khớp đúng từng chữ)</label><input id="q" type="search" placeholder="Ví dụ: Nguyễn Văn Hùng hoặc Giuse Hùng" autocomplete="off"></div>
+      <div class="fp" data-f="mat" hidden><label>Mất từ (ngày / tháng / năm)</label><div class="range"><select id="d1" aria-label="Từ ngày"></select><select id="m1" aria-label="Từ tháng"></select><select id="y1" aria-label="Từ năm"></select></div>
+        <label style="margin-top:8px">Mất đến (ngày / tháng / năm)</label><div class="range"><select id="d2" aria-label="Đến ngày"></select><select id="m2" aria-label="Đến tháng"></select><select id="y2" aria-label="Đến năm"></select></div>
+        <div class="opts"><label><input type="checkbox" id="unk"> Tính cả người chưa rõ ngày mất</label></div></div>
+      <div class="fp" data-f="sinh" hidden><label>Sinh từ (ngày / tháng / năm)</label><div class="range"><select id="sd1" aria-label="Sinh từ ngày"></select><select id="sm1" aria-label="Sinh từ tháng"></select><select id="sy1" aria-label="Sinh từ năm"></select></div>
+        <label style="margin-top:8px">Sinh đến (ngày / tháng / năm)</label><div class="range"><select id="sd2" aria-label="Sinh đến ngày"></select><select id="sm2" aria-label="Sinh đến tháng"></select><select id="sy2" aria-label="Sinh đến năm"></select></div>
+        <div class="opts"><label><input type="checkbox" id="sunk"> Tính cả người chưa rõ ngày sinh</label></div></div>
+      <div class="fp" data-f="que" hidden><label for="qq">Quê quán chứa</label><input id="qq" type="search" placeholder="Ví dụ: Hải Dương" autocomplete="off"></div>
+      <div class="fp" data-f="tts" hidden><label for="tts">Tên thánh</label><select id="tts"><option value="">Tất cả</option></select></div>
+      <div class="fp" data-f="gd" hidden><label for="gd">Giới tính</label><select id="gd"><option value="">Tất cả</option><option>Nam</option><option>Nữ</option><option>Chưa rõ</option></select></div>
+      <div class="fp" data-f="np" hidden><label for="np">Số người trên mộ</label><select id="np"><option value="">Tất cả</option><option value="m">Mộ có nhiều người</option><option value="1">Mộ chỉ 1 người</option></select></div>
+      <input type="checkbox" id="onlyflag" hidden>
     </div>
-    <details class="adv" id="advb"><summary>Lọc theo ngày sinh (từ … đến …)</summary><div class="grid">
-      <div><label>Sinh từ (ngày / tháng / năm)</label><div class="range"><select id="sd1" aria-label="Sinh từ ngày"></select><select id="sm1" aria-label="Sinh từ tháng"></select><select id="sy1" aria-label="Sinh từ năm"></select></div></div>
-      <div><label>Sinh đến (ngày / tháng / năm)</label><div class="range"><select id="sd2" aria-label="Sinh đến ngày"></select><select id="sm2" aria-label="Sinh đến tháng"></select><select id="sy2" aria-label="Sinh đến năm"></select></div></div>
-      <div class="opts" style="margin:0"><label><input type="checkbox" id="sunk"> Tính cả người chưa rõ ngày sinh</label></div>
-    </div></details>
-    <div class="opts">
-      <label>Giới tính <select id="gd"><option value="">Tất cả</option><option>Nam</option><option>Nữ</option><option>Chưa rõ</option></select></label>
-      <label><input type="checkbox" id="unk"> Tính cả người chưa rõ ngày mất</label>
-      <label><input type="checkbox" id="onlyflag"> Chỉ hiện bia thiếu thông tin</label>
+    <div class="facts">
+      <button id="runb" type="button" class="primary">Tìm</button>
+      <button id="allb" type="button">Xem toàn bộ danh sách</button>
       <button id="reset" type="button">Xóa lọc</button>
+      <label class="gl"><input type="checkbox" id="grp"> Hiện theo ngôi mộ</label>
     </div>
+    <p class="sa" id="fmsg" role="status"></p>
   </div>
   <section class="view" id="v-list">
     <p class="count" id="count" aria-live="polite"></p>
@@ -243,7 +261,7 @@ function setup(){
   fill(y1,y2,'yy');fill(sy1,sy2,'by');
   const cnt={};rows.forEach(r=>{const k=r.tt||'__none';cnt[k]=(cnt[k]||0)+1});const k0=tts.value;
   tts.innerHTML='<option value="">Tất cả</option>'+Object.keys(cnt).filter(k=>k!=='__none').sort((a,b)=>a.localeCompare(b,'vi')).map(k=>`<option value="${esc(k)}">${esc(k)} (${cnt[k]})</option>`).join('')+(cnt.__none?`<option value="__none">(thiếu tên thánh) (${cnt.__none})</option>`:'');tts.value=k0;
-  $('sub').textContent=`${rows.length} người trong ${new Set(rows.map(r=>r.file)).size} ngôi mộ. Mỗi ngôi mộ chỉ hiển thị một ảnh rõ nhất. Bấm vào một người để xem ảnh.`+(live?' Dữ liệu cập nhật từ bảng tính lúc '+live+'.':'');
+  $('sub').textContent='';
 }
 let live='';
 rows=mkRows(D);setup();
@@ -281,7 +299,7 @@ if(API){
 }else if(SHEET_CSV){
   fetch(SHEET_CSV+(SHEET_CSV.includes('?')?'&':'?')+'_='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(txt=>applyRows(fromCSV(txt))).catch(e=>console.warn('Không tải được bảng tính:',e));
 }
-let shown=PAGE,cur=[];
+let shown=PAGE,cur=[],searched=false,statsRun=false;
 const HAS_SPR=typeof SPRU!=='undefined';
 const isDrive=f=>/^DRIVE:/.test(f||''),dId=f=>f.slice(6),dThumb=(f,w)=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(dId(f))}&sz=w${w}`;
 const thumbOf=r=>isDrive(r.file)?`background-image:url(${dThumb(r.file,240)});background-size:cover;background-position:center`:thumbStyle(r.pi);
@@ -336,6 +354,7 @@ function rangeText(a,b,noYear){
 const rtMat=()=>rangeText([d1,m1,y1],[d2,m2,y2]),rtSinh=()=>rangeText([sd1,sm1,sy1],[sd2,sm2,sy2]);
 let view=[];
 function draw(){
+  if(!searched){$('count').className='count';$('count').textContent='';$('list').innerHTML='<div class="empty">Chưa hiển thị dữ liệu. Chọn một hoặc nhiều kiểu lọc ở trên (tên, ngày mất, ngày sinh, quê quán…) rồi bấm “Tìm”. Muốn xem tất cả, bấm “Xem toàn bộ danh sách”.</div>';$('more').hidden=true;return}
   const a=rtMat(),b=rtSinh();
   if(grp.checked){const m=new Map();cur.forEach(r=>{if(!m.has(r.file))m.set(r.file,{r,people:rows.filter(x=>x.file===r.file)})});view=[...m.values()]}
   else view=cur.map(r=>({r,people:[r]}));
@@ -359,6 +378,7 @@ function draw(){
 }
 function bars(items,max){return '<div class="bars">'+items.map(([k,v])=>`<div class="bar1"><span>${k}</span><i style="width:${max?v/max*100:0}%"></i><b>${v}</b></div>`).join('')+'</div>'}
 function stats(){
+  if(!statsRun){$('statbody').innerHTML='<div class="empty" style="grid-column:1/-1">Chưa hiển thị thống kê. Chọn bộ lọc (nếu cần) ở trên rồi bấm “Xem thống kê”.</div>';return}
   const axis=$('sx').value,step=+$('sg').value,A=+$('sa1').value||0,B=+$('sa2').value||0;
   const yOf=r=>axis==='mat'?r.yy:r.by,nmA=axis==='mat'?'mất':'sinh';
   const inR=cur.filter(r=>{const y=yOf(r);return y&&(!A||y>=A)&&(!B||y<=B)}),unknown=cur.filter(r=>!yOf(r));
@@ -377,9 +397,9 @@ function stats(){
    <div><h3>Độ tuổi (trung bình ${avg} tuổi)</h3>${bars(ages,Math.max(1,...ages.map(a=>a[1])))}<p class="sa">Tuổi lấy từ dòng "hưởng dương/hưởng thọ" trên bia; nếu không có thì tính theo năm mất trừ năm sinh (có thể lệch 1 tuổi).</p></div>`}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.row');if(b)open(view[+b.dataset.i].r)});
 $('more').onclick=()=>{shown+=PAGE;draw()};
-[q,gd,d1,m1,y1,d2,m2,y2,unk,onlyflag,tts,qq,np,grp,sd1,sm1,sy1,sd2,sm2,sy2,sunk].forEach(e=>e.addEventListener('input',filter));
+const LIVE=()=>curView==='stats'?statsRun:searched;
+[q,gd,d1,m1,y1,d2,m2,y2,unk,onlyflag,tts,qq,np,grp,sd1,sm1,sy1,sd2,sm2,sy2,sunk].forEach(e=>e.addEventListener('input',()=>{$('fmsg').textContent='';if(LIVE())filter()}));
 ['sx','sg','sa1','sa2'].forEach(id=>$(id).addEventListener('input',stats));
-$('reset').onclick=()=>{q.value=qq.value='';[gd,d1,m1,y1,d2,m2,y2,tts,np,sd1,sm1,sy1,sd2,sm2,sy2].forEach(e=>e.value='');unk.checked=onlyflag.checked=grp.checked=sunk.checked=false;filter()};
 function open(r,fromHash){
   const same=rows.filter(x=>x.file===r.file);const photos=[...new Set([r.file,...same.flatMap(x=>x.ex)])];
   $('lb').innerHTML=`<div class="card">${photos.map(f=>isDrive(f)?`<a class="photo" href="https://drive.google.com/file/d/${esc(encodeURIComponent(dId(f)))}/view" target="_blank" rel="noopener" title="Bấm để mở ảnh lớn"><img src="${dThumb(f,1600)}" data-f="${esc(f)}" alt="Ảnh ngôi mộ mới thêm" onerror="noimg(this)"></a>`:HAS_SPR?`<div class="big" style="${thumbStyle(idx[f])};aspect-ratio:${M.sw}/${M.sh}" role="img" aria-label="Ảnh ngôi mộ ${esc(f)}"></div><p class="sa">Bản gọn chạy không cần mạng chỉ có ảnh thu nhỏ. Mở trang web trên GitHub để xem ảnh rõ nét.</p>`:`<a class="photo" href="anh/${esc(f)}.jpg" target="_blank" rel="noopener" title="Bấm để mở ảnh lớn"><img src="anh/${esc(f)}.jpg" data-f="${esc(f)}" alt="Ảnh ngôi mộ ${esc(f)}" onerror="noimg(this)"></a>`).join('')}
@@ -406,18 +426,39 @@ const post=async o=>{const r=await fetch(API,{method:'POST',headers:{'Content-Ty
 const VIEWS={list:['Xem','Tra cứu danh sách'],multi:['Xem','Mộ có nhiều người'],stats:['Xem','Thống kê'],add:['Thêm mới','Thêm ngôi mộ mới'],edit:['Chỉnh sửa','Sửa thông tin người đã mất'],flag:['Chỉnh sửa','Bia còn thiếu thông tin'],gio:['Quản trị','Ngày giỗ trong tuần'],login:['Quản trị','Đăng nhập quản trị']};
 const MENUOF={list:'xem',multi:'xem',stats:'xem',add:'them',edit:'sua',flag:'sua',gio:'qt',login:'qt'};
 let adminOK=false,curView='list';
+// ----- Bộ lọc kiểu chọn: chỉ hiện dữ liệu khi người dùng bấm Tìm -----
+const FSETS={name:[q],mat:[d1,m1,y1,d2,m2,y2,unk],sinh:[sd1,sm1,sy1,sd2,sm2,sy2,sunk],que:[qq],tts:[tts],gd:[gd],np:[np],flag:[onlyflag]};
+const chipOf=k=>document.querySelector('.fc[data-f="'+k+'"]'),panelOf=k=>document.querySelector('.fp[data-f="'+k+'"]');
+const hasVal=e=>e.type==='checkbox'?e.checked:!!e.value;
+function setChip(k,on){const c=chipOf(k),p=panelOf(k);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);if(p)p.hidden=!on}
+function syncChips(){Object.keys(FSETS).forEach(k=>{const has=FSETS[k].some(hasVal);const c=chipOf(k);if(has||c.classList.contains('on'))setChip(k,true)})}
+function clearAll(){Object.keys(FSETS).forEach(k=>{FSETS[k].forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=''});setChip(k,false)});grp.checked=false;$('fmsg').textContent=''}
+const hasCrit=()=>Object.keys(FSETS).some(k=>FSETS[k].some(hasVal));
+function run(force){
+  if(curView==='stats'){statsRun=true;filter();return}
+  if(!force&&!hasCrit()){$('fmsg').textContent='Chưa chọn điều kiện lọc. Hãy bấm một kiểu lọc ở trên và nhập hoặc chọn giá trị, hoặc bấm “Xem toàn bộ danh sách”.';return}
+  $('fmsg').textContent='';searched=true;filter();
+}
+document.querySelectorAll('.fc').forEach(c=>c.addEventListener('click',()=>{const k=c.dataset.f,on=!c.classList.contains('on');
+  if(k==='flag'){onlyflag.checked=on;setChip('flag',on);if(LIVE())filter();return}
+  if(!on){FSETS[k].forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=''});if(LIVE())filter()}
+  setChip(k,on);if(on){const f=panelOf(k).querySelector('input:not([type=checkbox]),select');if(f)f.focus()}}));
+$('runb').onclick=()=>run();
+$('allb').onclick=()=>{clearAll();run(true)};
+$('reset').onclick=()=>{clearAll();searched=false;statsRun=false;filter()};
+$('filters').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[type=search]')){e.preventDefault();run()}});
 function closeMenus(){document.querySelectorAll('.dd').forEach(d=>d.hidden=true);document.querySelectorAll('.mb').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function go(v,arg){
   if(v==='gio'&&!adminOK)v='list';
   if((v==='add'||v==='edit')&&!API)v='list';
   closeMenus();curView=v;
-  if(v==='list'){np.value='';grp.checked=false;onlyflag.checked=false;filter()}
-  else if(v==='multi'){np.value='m';grp.checked=true;onlyflag.checked=false;filter()}
-  else if(v==='flag'){onlyflag.checked=true;np.value='';grp.checked=false;filter()}
-  else if(v==='stats'){np.value='';grp.checked=false;onlyflag.checked=false;filter()}
+  if(v==='list'){clearAll();searched=false;statsRun=false;filter()}
+  else if(v==='multi'){clearAll();np.value='m';grp.checked=true;syncChips();searched=true;filter()}
+  else if(v==='flag'){clearAll();onlyflag.checked=true;syncChips();searched=true;filter()}
+  else if(v==='stats'){clearAll();statsRun=false;filter()}
   const show=(v==='multi'||v==='flag')?'list':v;
   ['list','stats','add','edit','gio','login'].forEach(k=>$('v-'+k).hidden=(k!==show));
-  $('filters').hidden=!(show==='list'||show==='stats');
+  $('filters').hidden=!(show==='list'||show==='stats');$('runb').textContent=show==='stats'?'Xem thống kê':'Tìm';$('allb').hidden=(show!=='list');$('fmsg').textContent='';
   document.querySelectorAll('.mb').forEach(b=>b.classList.toggle('on',b.dataset.m===MENUOF[v]));
   $('crumb').innerHTML=`${VIEWS[v][0]} › <b>${VIEWS[v][1]}</b>`;
   if(v==='add')renderAdd();else if(v==='edit')renderEdit(arg);else if(v==='gio')renderGio();else if(v==='login')renderLogin();
@@ -556,21 +597,21 @@ function giList(start){const days=[];for(let i=0;i<7;i++){const d=new Date(start
 function giText(L){const a=L[0].d,b=L[6].d;let s=`NGÀY GIỖ TRONG TUẦN (${dmy(a)} – ${dmy(b)}/${b.getFullYear()}) – Giáo xứ Đại Lộ\n`;let n=0;
   L.forEach(({d,items})=>{if(!items.length)return;s+=`\n${TH[d.getDay()]}, ${dmy(d)}/${d.getFullYear()}:\n`;items.forEach(r=>{n++;s+=` - ${[r.tt,r.tg].filter(Boolean).join(' ')} – giỗ lần thứ ${d.getFullYear()-r.yy} (mất ${r.mat})${r.ag!==''?`, ${r.ag<60?'hưởng dương':'hưởng thọ'} ${r.ag} tuổi`:''}\n`})});
   if(!n)s+='\n(Không có ngày giỗ nào trong tuần này.)\n';else s+=`\nTổng cộng ${n} người. Xin cộng đoàn cầu nguyện cho các linh hồn.\n`;return s}
-function renderGio(start){
+function renderGio(start,shown){
   start=start||new Date();const L=giList(start),txt=giText(L),noD=rows.filter(r=>r.yy&&!r.dd).length,noY=rows.filter(r=>!r.yy).length;
   $('v-gio').innerHTML=`<div class="panel"><h2>Ngày giỗ trong tuần</h2>
    <p class="sa">Chỉ quản trị viên thấy mục này. Tính theo ngày mất dương lịch ghi trên bia; người không rõ ngày/tháng mất không được tính (${noD} người chỉ có năm mất${noY?`, ${noY} người không có năm mất`:''}).</p>
    <div class="acts" style="align-items:end"><label style="margin:0">Từ ngày <input id="g_d" type="date" value="${isoD(start)}"></label>
     <button type="button" id="g_t">Hôm nay</button><button type="button" id="g_w">Tuần này (T2–CN)</button><button type="button" id="g_n">Tuần sau</button></div>
-   <textarea id="g_txt" rows="16" style="width:100%;margin-top:10px;font:14px/1.45 system-ui;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit" readonly>${esc(txt)}</textarea>
+   ${shown?`<textarea id="g_txt" rows="16" style="width:100%;margin-top:10px;font:14px/1.45 system-ui;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit" readonly>${esc(txt)}</textarea>
    <p id="g_msg" class="sa" role="status"></p>
-   <div class="acts"><button type="button" class="primary" id="g_cp">Sao chép để đăng tin</button></div></div>`}
+   <div class="acts"><button type="button" class="primary" id="g_cp">Sao chép để đăng tin</button></div>`:'<p class="sa" style="margin-top:12px">Chưa hiển thị. Bấm “Hôm nay”, “Tuần này”, “Tuần sau” hoặc chọn ngày bắt đầu để xem danh sách ngày giỗ.</p>'}</div>`}
 function monday(off){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)+off);return d}
 $('v-gio').addEventListener('click',e=>{const id=e.target.id;
-  if(id==='g_t')renderGio(new Date());else if(id==='g_w')renderGio(monday(0));else if(id==='g_n')renderGio(monday(7));
+  if(id==='g_t')renderGio(new Date(),1);else if(id==='g_w')renderGio(monday(0),1);else if(id==='g_n')renderGio(monday(7),1);
   else if(id==='g_cp'){const ta=$('g_txt');ta.select();const ok=()=>$('g_msg').textContent='Đã sao chép. Dán vào tin của Giáo xứ.';const no=()=>{try{document.execCommand('copy')?ok():$('g_msg').textContent='Hãy giữ và chọn Sao chép trên khung văn bản.'}catch(x){$('g_msg').textContent='Hãy giữ và chọn Sao chép trên khung văn bản.'}};
     (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(ta.value).then(ok,no):no())}});
-$('v-gio').addEventListener('change',e=>{if(e.target.id==='g_d'&&e.target.value){const p=e.target.value.split('-');renderGio(new Date(+p[0],+p[1]-1,+p[2]))}});
+$('v-gio').addEventListener('change',e=>{if(e.target.id==='g_d'&&e.target.value){const p=e.target.value.split('-');renderGio(new Date(+p[0],+p[1]-1,+p[2]),1)}});
 async function adminCheck(code){try{return await post({action:'admin',code})}catch(e){return {ok:false,error:'Không kết nối được máy chủ.'}}}
 function showAdmin(){adminOK=true;$('mi-qt').hidden=false}
 function renderLogin(){
